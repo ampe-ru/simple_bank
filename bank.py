@@ -62,11 +62,13 @@ class BankingSystem:
             if amount > 0:
                 self.accounts[from_account_number].withdraw(amount)
                 self.accounts[to_account_number].deposit(amount)
-                print(f"Transferred ${amount} to {to_account_number}. Remaining balance: ${self.accounts[to_account_number].balance}")
+                print(f"Transferred ${amount} to {to_account_number}. Remaining balance: ${self.accounts[from_account_number].balance}")
             else:
                 print("Invalid transfer amount")
         elif from_account_number not in self.accounts:
             print(f"Account {from_account_number} does not exist")
+        elif to_account_number not in self.accounts:
+            print(f"Account {to_account_number} does not exist")
 
 def main():
     banking_system = BankingSystem()
